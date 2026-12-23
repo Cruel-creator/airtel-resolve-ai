@@ -6,8 +6,8 @@
 
 | Measure | Result |
 |---|---|
-| Live tests passed / run | Not run yet |
-| First-reply latency, median / worst | Not measured |
+| Bolna tests passed / run | 1 of 4 so far |
+| Reply time, median / worst | 1.7 s / 2.9 s, from 2 call recordings (7 replies) |
 | Actual cost per call | Not measured (estimate Rs 22) |
 | API contract check, outside the agent | 18 of 18; 294 ms median, 485 ms worst |
 

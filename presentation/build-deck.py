@@ -6,7 +6,7 @@ from pptx.dml.color import RGBColor as C
 from pptx.enum.shapes import MSO_SHAPE as S,MSO_CONNECTOR as K
 from pptx.enum.text import PP_ALIGN as A,MSO_ANCHOR as M
 H=pathlib.Path(__file__).parent;R=json.load(open(H.parent/"business/results.json"));b=R["base"]
-LIVE=dict(link="[Add web-call link]",rec="[Add recording link]",median="Not measured",worst="Not measured",stt="[Confirm in Bolna]",llm="GPT-4.1 mini",tts="[Confirm in Bolna]")
+LIVE=dict(link="[Paste web-call link]",rec="[Paste recording link]",median="1.7 seconds",worst="2.9 seconds",stt="Deepgram Nova-3",llm="GPT-4.1 mini",tts="ElevenLabs Turbo v2.5")
 import csv
 LOG=[r for r in csv.DictReader(open(H.parent/"evals/test-log.csv")) if r["pass_fail"] in("PASS","FAIL")]
 NP=sum(r["pass_fail"]=="PASS" for r in LOG)
@@ -66,9 +66,11 @@ tb(s,.7,1.95,11.9,[["Step in the call","Today","With Aisha"],["Verify the caller
 tx(s,.7,5.95,11.9,.6,"Why voice: when the internet is down, a phone call may be the only channel that still works.",18,RED,True)
 # 4
 s=sl("Live demo: call Aisha and report a dead connection","Play the 60-second recording first, then invite them to call. The test account is mock data from the case study.")
-bx(s,.7,2.0,5.8,1.5,"Call the agent\n"+LIVE["link"],RED,W,20,True);bx(s,6.8,2.0,5.8,1.5,"60-second recording\n"+LIVE["rec"],INK,W,20,True)
-tx(s,.7,4.0,11.9,.4,"To try it yourself",18,INK,True)
-tx(s,.7,4.5,11.9,1.9,["Say: \"No internet since morning.\"","Mobile number: 91000 00204.  Last 4 digits of the account: 3388","Then say the cable is checked and it is still down"],18)
+bx(s,.7,1.8,6.6,1.0,"Call the agent: "+LIVE["link"],RED,W,18,True);bx(s,.7,3.0,6.6,1.0,"60-second recording: "+LIVE["rec"],INK,W,18,True)
+tx(s,.7,4.35,6.6,.4,"To try it yourself",18,INK,True)
+tx(s,.7,4.85,6.6,1.8,["Say: \"No internet since morning.\"","Mobile: 91000 00204. Last 4 digits: 3388","Then say the cable is checked and it is still down"],17)
+s.shapes.add_picture(str(H/"chat-test-pass.png"),I(8.5),I(1.45),height=I(4.95))
+tx(s,8.2,6.5,3.6,.4,"Real test in Bolna chat, 23 December",12,GR,al=A.CENTER)
 # 5
 s=sl("Call flow: each check leads to one clear next step","The top row is the happy path. The three boxes below are the edge cases. No ticket is raised without a clear yes.")
 x=[.5,2.65,4.8,6.95,9.1,11.25]
@@ -89,13 +91,13 @@ ar(s,6.3,3.1,4.6,3.9);ar(s,6.95,3.1,10.4,3.9)
 bx(s,.9,3.9,7.4,.9,"4 tools: verify_account, check_outage,\nrun_line_test, raise_ticket",RED,W,16,True);bx(s,8.9,3.9,3.4,.9,"Handoff: Transfer Call",RED,W,16,True)
 ar(s,4.6,4.8,4.6,5.4);ar(s,10.6,4.8,10.6,5.4);bx(s,.9,5.4,7.4,.75,"Mesa Sandbox API (mock Airtel data)",LT,INK,16,True);bx(s,8.9,5.4,3.4,.75,"Human agent",LT,INK,16,True)
 # 7
-s=sl(f"Proof: {NP} of {len(LOG)} logged tests passed"+("" if len(LOG)>=10 else " so far"),"Say exactly what was tested, including the failures and what was fixed.","Source: evals/test-log.csv. Tests run in Bolna on 23 December 2026.")
+s=sl(f"Proof: {NP} of {len(LOG)} logged tests passed"+("" if len(LOG)>=10 else " so far"),"Say exactly what was tested, including the failures and what was fixed.","Source: evals/test-log.csv, tests run in Bolna on 23 December 2026. Reply time: gap between the caller stopping and Aisha speaking, measured from 2 call recordings (7 replies).")
 N={"L01":"Number not in the system","L02":"Valid account, first try","L03":"Same account after tool fix","L04":"Spoken mobile number"}
 rows=[["Test","Channel","Result","What we changed"]]
 FX={"L01":"Now asks for the number again","L02":"Reconnected tools with the correct key","L03":"","L04":"Stays quiet while digits are spoken"}
 for r in LOG[:12]: rows.append([N.get(r["test_id"],r["test_id"]+" "+r["scenario"][:34]),r["channel (chat / web call)"].capitalize(),r["pass_fail"].capitalize(),FX.get(r["test_id"],r["fix"][:44])])
 tb(s,.7,1.75,8.3,rows,[3.1,1.0,.9,3.3],13,min(.5,4.8/len(rows)))
-for k,(v,l) in enumerate([(LIVE["median"],"first reply, median"),(LIVE["worst"],"first reply, worst")]):
+for k,(v,l) in enumerate([(LIVE["median"],"reply time, median"),(LIVE["worst"],"reply time, worst")]):
     tx(s,9.5,1.75+k*1.5,3.3,.6,v,26,RED,True);tx(s,9.5,2.35+k*1.5,3.3,.4,l,15)
 # 8
 bl=b["ai_assisted_monthly"]/b["eligible_calls"]
