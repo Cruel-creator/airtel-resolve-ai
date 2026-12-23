@@ -6,8 +6,12 @@ Aisha is a voice agent for "my internet is not working" calls, built on Bolna fo
 |---|---|
 | Prompt, four tool files, 42 test scenarios | Built, local checks pass |
 | Mesa API contract | Checked directly, 18 of 18 as documented |
-| Bolna setup, live calls, latency, real cost | **Not done yet** |
-| Transfer number, notification endpoint | Waiting on the instructor |
+| Bolna agent | Built, four tools connected |
+| Bolna tests | 4 logged, 1 passed so far. See the [test log](evals/test-log.csv) |
+| Reply time | 1.7 s median, 2.9 s worst, from 2 call recordings |
+| Real cost per call | Not measured yet |
+| Transfer Call | Added, not tested yet |
+| Notification | No endpoint in the case study |
 
 ## Setup
 1. Follow [agent/bolna-configuration.md](agent/bolna-configuration.md).
