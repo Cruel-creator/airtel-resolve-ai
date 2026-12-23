@@ -1,0 +1,8 @@
+End the call only if the caller has clearly said they need nothing more, or has said goodbye.
+Do NOT end the call if any of these is true:
+- a tool is running or its result has not been explained
+- the caller is checking a cable or has asked you to wait
+- you have asked a question and the caller has not answered
+- a ticket ID has not been read out in full
+- a transfer to a human is in progress or was requested
+Silence alone is not a reason to end the call.

@@ -1,0 +1,10 @@
+reference-private/
+.env
+.env.*
+!.env.example
+secrets/
+private/
+recordings/
+node_modules/
+*.log
+*.pdf

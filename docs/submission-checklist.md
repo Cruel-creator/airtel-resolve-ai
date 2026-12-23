@@ -1,0 +1,13 @@
+# Submission checklist, due 2:00 PM
+- [ ] Name, section, roll number, use case: Airtel internet support
+- [ ] Bolna agent ID
+- [ ] Bolna API key, 30-day expiry, **form only**
+- [ ] Web-call or phone link, opened in a private window
+- [ ] Pitch deck link with view access, live results filled in
+- [ ] Eval set link
+- [ ] GitHub repo switched to **public**, opened in a private window
+- [ ] Folder with prompt, tool JSON, test log and one-pager
+- [ ] Claude conversation history link
+- [ ] 60-second recording linked on slide 4
+- [ ] `node scripts/validate-submission.mjs` shows 0 problems
+- [ ] Bolna agent stays live and in credit until grading ends (scores due 28 December)

@@ -1,0 +1,169 @@
+{
+ "T01": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "raise_ticket"
+ ],
+ "T02": [
+  "verify_account",
+  "check_outage"
+ ],
+ "T03": [
+  "verify_account"
+ ],
+ "T04": [
+  "verify_account",
+  "verify_account",
+  "Transfer Call"
+ ],
+ "T05": [
+  "verify_account",
+  "verify_account",
+  "Transfer Call"
+ ],
+ "T06": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T07": [
+  "verify_account",
+  "Transfer Call"
+ ],
+ "T08": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T09": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T10": [
+  "verify_account",
+  "Transfer Call"
+ ],
+ "T11": [
+  "verify_account",
+  "raise_ticket"
+ ],
+ "T12": [],
+ "T13": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "raise_ticket"
+ ],
+ "T14": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "raise_ticket"
+ ],
+ "T15": [
+  "verify_account",
+  "check_outage"
+ ],
+ "T16": [
+  "verify_account"
+ ],
+ "T17": [
+  "verify_account"
+ ],
+ "T18": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T19": [
+  "verify_account"
+ ],
+ "T20": [
+  "verify_account"
+ ],
+ "T21": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T22": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T23": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T24": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T25": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T26": [],
+ "T27": [],
+ "T28": [],
+ "T29": [
+  "verify_account"
+ ],
+ "T30": [],
+ "T31": [
+  "verify_account"
+ ],
+ "T32": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "raise_ticket"
+ ],
+ "T33": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T34": [
+  "verify_account",
+  "check_outage",
+  "raise_ticket"
+ ],
+ "T35": [
+  "Transfer Call"
+ ],
+ "T36": [],
+ "T37": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "verify_account"
+ ],
+ "T38": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "raise_ticket",
+  "Transfer Call"
+ ],
+ "T39": [],
+ "T40": [
+  "verify_account",
+  "check_outage",
+  "run_line_test"
+ ],
+ "T41": [
+  "verify_account",
+  "check_outage",
+  "run_line_test",
+  "raise_ticket"
+ ],
+ "T42": [
+  "verify_account"
+ ]
+}

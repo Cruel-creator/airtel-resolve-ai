@@ -1,0 +1,47 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this only after you read the ticket summary back and the caller said a clear yes. Use it when the problem is not solved after the outage check, line test and self-fix step, or a verified caller asks for a ticket or technician. Never call it twice for the same problem. Then read the ticket number back slowly.",
+  "pre_call_message": "Thank you. I'm raising that support ticket now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's verified 10-digit mobile number, digits only."
+      },
+      "issue": {
+        "type": "string",
+        "description": "One of: no_internet, slow_speed, no_signal, billing, other."
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2 or P3. Use the recommended_priority from run_line_test if there is one, else P3."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller said and what was tried. No account digits."
+      }
+    },
+    "required": [
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <MESA_CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

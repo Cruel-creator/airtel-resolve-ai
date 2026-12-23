@@ -1,0 +1,14 @@
+key,unit,conservative,base,optimistic,basis
+homes_customers,customers,14200000,14200000,14200000,"Airtel India Homes base at end of FY26, press report: https://openthemagazine.com/business/bharti-airtel-q4-fy26-explained-whats-driving-its-157-revenue-growth"
+monthly_contact_rate,share,0.05,0.05,0.05,Estimate. Airtel does not publish this
+internet_issue_share,share,0.30,0.40,0.45,Estimate
+eligibility_rate,share,0.60,0.70,0.80,Estimate: calls the four tools can handle
+human_cost_per_call,INR,60,80,100,"Estimate inside a vendor-published range of Rs 60-130 per human voice contact: https://caller.digital/blog/cost-per-resolved-contact-chat-vs-voice-ai-india-2026"
+ai_minutes_per_call,minutes,4.5,3.5,3.0,Estimate. Replace with the Bolna Call History average
+ai_bundle_per_min,INR,3.83,3.83,3.83,"Bolna Pilot plan rate, STT + LLM + TTS bundled: https://www.bolna.ai/pricing"
+platform_fee_per_min,INR,2.00,1.50,1.00,Estimate. Confirm with Bolna
+telephony_per_min,INR,1.20,1.00,0.80,Estimate
+containment_rate,share,0.35,0.50,0.65,Estimate. The pilot measures this
+escalated_human_cost_factor,share,1.00,0.85,0.75,Estimate: a handed-over call is shorter because checks are done
+fixed_monthly_cost,INR,1500000,1000000,800000,Estimate: support and monitoring
+one_time_cost,INR,6000000,4000000,3000000,Estimate: integration and pilot

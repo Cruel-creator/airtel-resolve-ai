@@ -1,0 +1,41 @@
+{
+ "conservative": {
+  "eligible_calls": 127800,
+  "human_cost_per_call": 60,
+  "ai_cost_per_call": 31.64,
+  "current_monthly": 7668000,
+  "ai_assisted_monthly": 10527153,
+  "monthly_saving": -2859153,
+  "saving_pct": -37.3,
+  "annualised_saving": -34309836,
+  "payback_months": "not achieved",
+  "cost_per_contained_call": 235.35,
+  "break_even_containment_pct": 72.3
+ },
+ "base": {
+  "eligible_calls": 198800,
+  "human_cost_per_call": 80,
+  "ai_cost_per_call": 22.16,
+  "current_monthly": 15904000,
+  "ai_assisted_monthly": 12163614,
+  "monthly_saving": 3740386,
+  "saving_pct": 23.5,
+  "annualised_saving": 44884632,
+  "payback_months": 1.1,
+  "cost_per_contained_call": 122.37,
+  "break_even_containment_pct": 22.3
+ },
+ "optimistic": {
+  "eligible_calls": 255600,
+  "human_cost_per_call": 100,
+  "ai_cost_per_call": 16.89,
+  "current_monthly": 25560000,
+  "ai_assisted_monthly": 11826584,
+  "monthly_saving": 13733416,
+  "saving_pct": 53.7,
+  "annualised_saving": 164800992,
+  "payback_months": 0.2,
+  "cost_per_contained_call": 71.18,
+  "break_even_containment_pct": -6.6
+ }
+}
