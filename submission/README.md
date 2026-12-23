@@ -16,6 +16,6 @@
 **Next:** four-week pilot with a go or no-go rule.
 
 ## Files in this folder
-[One-pager document](one-pager.docx) · [Prompt](system-prompt.txt) · [Tool JSON](tools/) · [Test log](test-log.csv) · [Pitch deck](../presentation/airtel-resolve-ai-pitch.pptx) · [How reply time was measured](../evals/latency-from-recordings.md)
+[One-pager document](one-pager.docx) · [Prompt](system-prompt.txt) · [Tool JSON](tools/) · [Call log](call-log.csv) · [Test log](test-log.csv) · [Pitch deck](../presentation/airtel-resolve-ai-pitch.pptx) · [How reply time was measured](../evals/latency-from-recordings.md)
 
 The class key is replaced with `<MESA_CLASS_KEY>` in the tool files.

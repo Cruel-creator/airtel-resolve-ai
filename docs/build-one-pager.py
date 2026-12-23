@@ -33,5 +33,15 @@ tab([["Base case","Human only","With Aisha"],["Average cost per call, including 
 P().paragraph_format.space_after=Pt(0)
 P("Saving: ₹37.4 lakh a month, payback in 1.1 months, if half the calls need no person. In the cautious case, 35% and longer calls, it loses money.")
 H("Next step");P("A four-week pilot on a small share of calls. Go if 50% or more are solved without a person and with no repeat call in 7 days. Stop if any ticket is raised without a clear yes.")
+H("Links")
+G="https://github.com/Cruel-creator/airtel-resolve-ai/blob/main/"
+def link(p,text,url):
+    rid=p.part.relate_to(url,"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",is_external=True)
+    h=OxmlElement("w:hyperlink");h.set(qn("r:id"),rid);u=p.add_run(text);u.font.color.rgb=RGBColor(0x1A,0x5F,0xB4);u.font.underline=True;h.append(u._r);p._p.append(h)
+q=P()
+L=[("Call log",G+"submission/call-log.csv"),("Pitch deck","https://docs.google.com/presentation/d/1h-0gGtUWQsP7aSL13aRksr_bUOxsWjwXnD4pQe_M7qM/edit?usp=sharing"),("Prompt",G+"submission/system-prompt.txt"),("Tool JSON","https://github.com/Cruel-creator/airtel-resolve-ai/tree/main/submission/tools"),("42 test scenarios",G+"evals/evaluation-set.csv"),("Architecture",G+"docs/architecture.md"),("GitHub repo","https://github.com/Cruel-creator/airtel-resolve-ai")]
+for i,(a,b) in enumerate(L):
+    link(q,a,b)
+    if i<len(L)-1:q.add_run("  |  ")
 f=P();r=f.add_run("Sources: 14.2 million Airtel Homes customers, Open magazine, FY26. Bolna ₹3.83 a minute, bolna.ai/pricing. Human call ₹60-130, caller.digital (vendor). All other inputs are estimates.");r.font.size=Pt(8.5)
 d.save("/home/user/airtel-resolve-ai/submission/one-pager.docx")
