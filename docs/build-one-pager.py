@@ -3,16 +3,16 @@ from docx.shared import Pt,Cm,RGBColor
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 d=Document();s=d.sections[0];s.page_width,s.page_height=Cm(21),Cm(29.7)
-s.left_margin=s.right_margin=Cm(1.9);s.top_margin=s.bottom_margin=Cm(1.4)
-n=d.styles["Normal"];n.font.name="Calibri";n.font.size=Pt(10.5);n.paragraph_format.space_after=Pt(3)
+s.left_margin=s.right_margin=Cm(1.9);s.top_margin=s.bottom_margin=Cm(1.1)
+n=d.styles["Normal"];n.font.name="Calibri";n.font.size=Pt(10);n.paragraph_format.space_after=Pt(2);n.paragraph_format.line_spacing=1.0
 for k,z in(("Title",21),("Heading 1",12.5)):
     q=d.styles[k];q.font.name="Calibri";q.font.size=Pt(z);q.font.bold=True;q.font.color.rgb=RGBColor(0xD7,0x1E,0x28) if k!="Title" else RGBColor(0x26,0x2A,0x30)
     q.element.rPr.rFonts.set(qn("w:asciiTheme"),"") if False else None
     for a in("w:asciiTheme","w:hAnsiTheme"):
         if q.element.rPr.rFonts.get(qn(a)):del q.element.rPr.rFonts.attrib[qn(a)]
-    q.paragraph_format.space_before=Pt(7 if k!="Title" else 0);q.paragraph_format.space_after=Pt(2)
+    q.paragraph_format.space_before=Pt(4 if k!="Title" else 0);q.paragraph_format.space_after=Pt(2)
 def tab(rows,w):
-    t=d.add_table(len(rows),len(rows[0]));t.style="Table Grid"
+    t=d.add_table(len(rows),len(rows[0]));t.style="Table Grid";t.autofit=False
     for i,r in enumerate(rows):
         for j,v in enumerate(r):
             c=t.cell(i,j);c.width=Cm(w[j]);p=c.paragraphs[0];p.paragraph_format.space_after=Pt(0);u=p.add_run(v);u.font.size=Pt(10);u.bold=i==0
@@ -30,7 +30,7 @@ H("Results so far")
 tab([["Measure","Result"],["Tests in Bolna","4 logged: 1 passed, 3 failed"],["Reply time","1.7 s median, 2.9 s worst (7 replies in 2 call recordings)"],["Cost per AI call","Not measured yet; estimate ₹22"],["Fixed after a failure","Valid account could not be verified; tools reconnected with the correct key; same account then passed"],["Still open","Spoken mobile numbers were misread; prompt changed, retest needed"]],[4,13.2])
 H("Business case (estimates)")
 tab([["Base case","Human only","With Aisha"],["Average cost per call, including handoffs","₹80","₹61"],["Cost a month, 1.99 lakh calls","₹1.59 crore","₹1.22 crore"]],[8.2,4.5,4.5])
-P().paragraph_format.space_after=Pt(0)
+
 P("Saving: ₹37.4 lakh a month, payback in 1.1 months, if half the calls need no person. In the cautious case, 35% and longer calls, it loses money.")
 H("Next step");P("A four-week pilot on a small share of calls. Go if 50% or more are solved without a person and with no repeat call in 7 days. Stop if any ticket is raised without a clear yes.")
 H("Links")
