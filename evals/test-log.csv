@@ -41,3 +41,4 @@ T39,Send it to me on Telegram.,,,,,,,,NOT RUN,,,
 T40,Net is down and my bill is wrong.,,,,,,,,NOT RUN,,,
 T41,Internet is slow.,,,,,,,,NOT RUN,,,
 T42,How much data do I have left?,,,,,,,,NOT RUN,,,
+L01,First live call: caller gave a number that is not in the mock data,voice,2026-12-23,,verify_account inferred from speech; check Call History,,,,FAIL,Moved to handoff after one failed lookup without asking for the number again. Office ambience was on,Prompt: ACCOUNT_NOT_FOUND asks for the number again. Turn ambient noise off,Not retested
